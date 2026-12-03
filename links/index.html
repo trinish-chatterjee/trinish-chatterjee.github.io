@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<!-- Built with LittleLink (https://github.com/sethcottle/littlelink), MIT License — see LITTLELINK-LICENSE.txt -->
+<html class="theme-auto" lang="en">
+
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Trinish Chatterjee | Links</title>
+    <link rel="icon" type="image/jpeg" href="../DSC04386_v2.jpg">
+    <meta name="description" content="Links for Trinish Chatterjee, PhD candidate studying extreme events under a changing climate.">
+    <meta name="author" content="Trinish Chatterjee">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+
+    <link rel="preload" href="fonts/open-sans-v34-vietnamese_latin-ext_latin_hebrew_greek-ext_greek_cyrillic-ext_cyrillic-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/open-sans-v34-vietnamese_latin-ext_latin_hebrew_greek-ext_greek_cyrillic-ext_cyrillic-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/open-sans-v34-vietnamese_latin-ext_latin_hebrew_greek-ext_greek_cyrillic-ext_cyrillic-800.woff2" as="font" type="font/woff2" crossorigin>
+
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/brands.css">
+
+    <style>
+      /* Your homepage photo isn't square, so crop it to fill the circle */
+      .avatar { object-fit: cover; }
+
+      /* "Coming soon" button: visible but not clickable */
+      .button-soon {
+        --button-text: #555555;
+        --button-background: #e8e8e8;
+        --button-border: 1px dashed #888888;
+        cursor: default;
+        flex-direction: column;
+        line-height: 1.3;
+      }
+      .button-soon:hover { filter: none; }
+      .button-soon .soon-label { display: inline-flex; align-items: center; justify-content: center; }
+      .button-soon .soon-tag {
+        display: block;
+        font-size: 0.8em;
+        font-weight: 400;
+        font-style: italic;
+      }
+      .button-soon .icon { opacity: 0.5; }
+      @media (prefers-color-scheme: dark) {
+        :root.theme-auto .button-soon {
+          --button-text: #bbbbbb;
+          --button-background: #2a2a2a;
+          --button-border: 1px dashed #777777;
+        }
+      }
+
+      /* Small "Copied!" confirmation under the buttons */
+      .copy-status { min-height: 1.5em; font-size: 0.9em; margin-top: 0.25rem; }
+    </style>
+  </head>
+
+<body>
+
+  <div class="container">
+    <div class="column">
+      <main>
+
+        <img class="avatar avatar--rounded" src="../DSC04386_v2.jpg" alt="Trinish Chatterjee" width="128" height="128" fetchpriority="high">
+
+        <h1>Trinish Chatterjee</h1>
+
+        <p>PhD Candidate studying extreme events under a changing climate.</p>
+
+        <nav class="button-stack" aria-label="Links">
+
+          <!-- 1. Main website -->
+          <a class="button button-default" href="https://trinish-chatterjee.github.io/" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/generic-homepage.svg" alt="">My Website</a>
+
+          <!-- 2. Copy email to clipboard -->
+          <button type="button" class="button button-default" id="copy-email" data-email="tc3217@columbia.edu"><img class="icon" aria-hidden="true" src="images/icons/generic-email.svg" alt="">Copy My Email</button>
+
+          <!-- 3. Coming soon: AGU poster supplementals.
+               When it's ready, replace this whole <div> with something like:
+               <a class="button button-default" href="URL-HERE" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/generic-calendar.svg" alt="">AGU Double Injustice Poster Supplementals</a> -->
+          <div class="button button-soon" role="button" aria-disabled="true" title="Coming soon!">
+            <span class="soon-label"><img class="icon" aria-hidden="true" src="images/icons/generic-calendar.svg" alt="">AGU Double Injustice Poster Supplementals</span>
+            <span class="soon-tag">Coming soon!</span>
+          </div>
+
+          <!-- 4. LinkedIn — TODO: replace YOUR-LINKEDIN-HANDLE with your real profile URL -->
+          <a class="button button-linked" href="https://www.linkedin.com/in/YOUR-LINKEDIN-HANDLE/" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/linkedin.svg" alt="">LinkedIn</a>
+
+          <!-- 5. Bluesky -->
+          <a class="button button-bluesky" href="https://bsky.app/profile/trinish-chatterjee.bsky.social" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/bluesky.svg" alt="">Bluesky</a>
+
+        </nav>
+
+        <p class="copy-status" id="copy-status" aria-live="polite"></p>
+
+      </main>
+
+      <footer>
+        Built with <a href="https://littlelink.io" target="_blank" rel="noopener">LittleLink</a>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('copy-email');
+      var status = document.getElementById('copy-status');
+      var email = btn.getAttribute('data-email');
+      var original = btn.innerHTML;
+
+      function done(msg) {
+        status.textContent = msg;
+        btn.lastChild.textContent = 'Copied!';
+        setTimeout(function () { btn.innerHTML = original; status.textContent = ''; }, 2500);
+      }
+
+      // Fallback for older browsers / pages opened without https
+      function fallbackCopy() {
+        var ta = document.createElement('textarea');
+        ta.value = email;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'absolute';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      btn.addEventListener('click', function () {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(email).then(
+            function () { done(email + ' copied to clipboard'); },
+            function () { done(fallbackCopy() ? email + ' copied to clipboard' : 'Email: ' + email); }
+          );
+        } else {
+          done(fallbackCopy() ? email + ' copied to clipboard' : 'Email: ' + email);
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
