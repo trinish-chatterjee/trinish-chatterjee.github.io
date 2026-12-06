@@ -85,7 +85,7 @@ html { scroll-behavior: smooth; }
 .read-more-body p:last-child { margin-bottom: 0; }
 @media (max-width: 576px) {
   .focus-card { padding: .9rem; }
-  .focus-main { flex-direction: column-reverse; align-items: stretch; }
-  .focus-img { flex-basis: auto; width: 100%; height: auto; aspect-ratio: 1 / 1; max-width: 260px; align-self: center; }
+  .focus-main { flex-direction: row-reverse; align-items: center; gap: .8rem; }
+  .focus-img { flex: 0 0 100px; width: 100px; height: 100px; min-width: 0; }
   .focus-title { font-size: 1.15rem; }
 }
