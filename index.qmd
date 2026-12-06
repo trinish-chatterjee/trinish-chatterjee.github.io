@@ -40,6 +40,10 @@ trinish.chatterjee\@columbia.edu </a>
      target="_blank"> <i class="bi bi-bluesky"></i> Bluesky </a>
 
 <a class="btn btn-outline-secondary btn-sm"
+     href="https://www.linkedin.com/in/trinishchatterjee/"
+     target="_blank"> <i class="bi bi-linkedin"></i> LinkedIn </a>
+
+<a class="btn btn-outline-secondary btn-sm"
      href="https://github.com/trinish-chatterjee"
      target="_blank"> <i class="bi bi-github"></i> GitHub </a>
 
