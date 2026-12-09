@@ -72,6 +72,11 @@
       .button.button-default:hover, .button.button-linked:hover, .button.button-bluesky:hover,
       button.button-default:hover { background-color: var(--gold-dark); border-color: var(--gold-dark); }
       :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+      /* Quantifying Double Injustice poster = gold; Spatial Scales poster = slate blue */
+      .button.button-poster-di { --button-text: var(--cream); --button-background: var(--gold); --button-border: 1px solid var(--gold-dark); }
+      .button.button-poster-di:hover { background-color: var(--green-dark); border-color: var(--green-dark); }
+      .button.button-poster-spatial { --button-text: var(--cream); --button-background: #2f5d73; --button-border: 1px solid #234759; }
+      .button.button-poster-spatial:hover { background-color: #234759; border-color: #234759; }
       /* Site-style top navbar */
       .site-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1rem; padding: .6rem 1.25rem; border-bottom: 1px solid #e6e0cc; background: var(--cream); font-size: 0.95rem; }
       .site-nav .nav-links { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; }
@@ -116,11 +121,16 @@
           <!-- 2. Copy email to clipboard -->
           <button type="button" class="button button-default" id="copy-email" data-email="trinish.chatterjee@columbia.edu"><img class="icon" aria-hidden="true" src="images/icons/generic-email.svg" alt="">Copy My Email</button>
 
+          <!-- AGU26 Double Injustice supplementals + references: auto-expires Wed Dec 9 2026, 10:00 PM PST (= 2026-12-10 06:00 UTC) -->
+          <a class="button button-poster-di" id="agu-di-link" href="../agu26-double-injustice-supplementals/" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/generic-calendar.svg" alt="">AGU26: Quantifying Double Injustice Poster Supplementals and References</a>
+          <script>(function(){if(Date.now()>=Date.UTC(2026,11,10,6,0,0)){var a=document.getElementById('agu-di-link');if(a)a.parentNode.removeChild(a);}})();</script>
+
           <!-- AGU26 Spatial Scales supplementals: auto-expires Thu Dec 10 2026, 10:00 PM PST (= 2026-12-11 06:00 UTC) -->
-          <a class="button button-default" id="agu-spatial-link" href="../agu26-spatial-scales-supplementals/" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/generic-calendar.svg" alt="">AGU26: Spatial Scales of Precipitation Poster Supplementals</a>
+          <a class="button button-poster-spatial" id="agu-spatial-link" href="../agu26-spatial-scales-supplementals/" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/generic-calendar.svg" alt="">AGU26: Spatial Scales of Precipitation Poster Supplementals</a>
           <script>(function(){if(Date.now()>=Date.UTC(2026,11,11,6,0,0)){var a=document.getElementById('agu-spatial-link');if(a)a.parentNode.removeChild(a);}})();</script>
           <!-- AGU26 Spatial Scales references (no expiry) -->
-          <a class="button button-default" href="../agu26-spatial-scales-references/" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/generic-calendar.svg" alt="">AGU26: Spatial Scales of Precipitation Poster References</a>
+          <a class="button button-poster-spatial" href="../agu26-spatial-scales-references/" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/generic-calendar.svg" alt="">AGU26: Spatial Scales of Precipitation Poster References</a>
+
 
 
 
