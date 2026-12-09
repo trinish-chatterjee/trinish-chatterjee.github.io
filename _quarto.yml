@@ -4,6 +4,8 @@ project:
   resources:
     - links/
     - posters/
+    - agu26-spatial-scales-supplementals/
+    - agu26-spatial-scales-references/
 
 website:
   navbar:
